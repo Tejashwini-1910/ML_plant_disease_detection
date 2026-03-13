@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Plant Disease Detection</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌿 Plant Disease Detection</h1>
+
+<form action="/predict" method="post" enctype="multipart/form-data">
+
+<input type="file" name="file" required>
+
+<br>
+
+<button type="submit">Predict Disease</button>
+
+</form>
+
+{% if image_path %}
+<h3>Uploaded Image</h3>
+<img src="{{ url_for('static', filename=image_path) }}">
+{% endif %}
+
+{% if prediction %}
+
+<div class="result">
+
+Prediction: {{ prediction }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
